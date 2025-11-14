@@ -1,0 +1,339 @@
+<?php
+require_once('../../ressources/includes/connexion-bdd.php');
+
+$requete_brute = " SELECT
+        ar.id,
+        ar.titre AS titre_article,
+        ar.titre AS chapo_article,
+        ar.contenu AS contenu_article,
+        ar.image AS image_article,
+        ar.lien_yt AS lien_yt_article,
+        ar.date_creation AS date_creation_article,
+        ar.auteur_id AS article_auteur_id,
+        CONCAT(auteur.nom, " ", auteur.prenom) AS auteur
+    FROM article AS ar
+    LEFT JOIN auteur
+    ON ar.auteur_id = auteur.id;";
+$resultat_brut = mysqli_query($mysqli_link, $requete_brute);
+
+$page_courante = "articles";
+$racine_URL = $_SERVER['REQUEST_URI'];
+
+$URL_creation = "{$racine_URL}/creation.php";
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <?php require_once("../ressources/includes/head.php"); ?>
+    <title>Liste articles - Administration</title>
+</head>
+
+<body>
+    <?php require_once('../ressources/includes/menu-principal.php'); ?>
+    <header class="bg-white shadow">
+        <div class="mx-auto max-w-7xl py-3 px-4 justify-between flex">
+            <div>
+                <p class="text-3xl font-bold text-gray-900">Liste A-REMPLACER</p>
+            </div>
+            <a href="<?php echo $URL_creation ?>" class="self-start block rounded-md py-2 px-4 text-base font-medium text-white shadow-sm bg-slate-700 hover:bg-slate-900 focus-within:bg-slate-900">Ajouter un nouvel article</a>
+        </div>
+    </header>
+    <main>
+        <div class="mx-auto max-w-7xl py-6 px-4">
+            <div class="py-6">
+                <table class="w-full bg-white rounded-lg overflow-hidden border-collapse shadow">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="font-bold pl-8 py-5 text-left">Id</th>
+                            <th class="font-bold pl-8 py-5 text-left">Titre</th>
+                            <th class="font-bold pl-8 py-5 text-left">Chapô</th>
+                            <th class="font-bold pl-8 py-5 text-left">A REMPLACER</th>
+                            <th class="font-bold pl-8 py-5 text-left">Auteur</th>
+                            <th class="pl-8 py-5"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                            while ($element = mysqli_fetch_array($resultat_brut, MYSQLI_ASSOC)) {
+                                $lien_edition = "{$racine_URL}/edition.php?id={$element["id"]}";
+
+                                $date_creation ["id"] = new DateTime($element["date_creation_article"]);
+                                $auteur_article = $element["auteur"];
+                                if (is_null($auteur_article)) {
+                                    $auteur_article = "/";
+                                }
+                        ?>
+                                <tr style="view-transition-name: article-<?php echo $element['id']; ?>" class="odd:bg-neutral-50  border-b-2 border-b-gray-100 last:border-b-0 first:border-t-2 first:border-t-gray-200">
+                                    <td class="pl-8 p-4 font-bold" data-label="Id">
+                                        <?php echo $element["id"]; ?>
+                                    </td>
+                                    <td class="pl-8 p-4" data-label="Titre"><?php echo $element["titre_article"]; ?></td>
+                                    <td class="pl-8 p-4" data-label="Chapô"><?php echo $element["chapo_article"]; ?></td>
+                                    <td class="pl-8 p-4" data-label="Date">
+                                        <time datetime="<?php echo $date_creation->format('d/m/Y H:i:s'); ?>">
+                                            <?php echo $date_creation->format('d/m/Y H:i:s'); ?>
+                                        </time>
+                                    </td>
+                                    <td class="pl-8 p-4" data-label="Auteur">
+                                        <?php echo $auteur_article; ?>
+                                    </td>
+                                    <td class="pl-8 p-4">
+                                        <a href='<?php echo $lien_edition; ?>' class='font-bold text-blue-600 hover:text-blue-900 focus:text-blue-900'>Éditer</a>
+                                    </td>
+                                </tr>
+                        <?php } ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <?php require_once("../ressources/includes/global-footer.php"); ?>
+</body>
+
+</html>
+
+
+> git pull --tags origin Main
+
+
+
+$requete = $mysqli_link->prepare("SELECT * FROM article  WHERE id = ?");
+
+<a class="jpo-banniere" title="Ouverture dans un nouvel onglet" target="_blank" href="https://www.cyu.fr/salons-journee-portes-ouvertes">
+                <img src="ressources/images/logo-cyu-blanc.png" width="200" class="logo" alt="">
+
+                <section class="textes">
+                    <p class="txt-petit">Journée portes ouvertes</p>
+                    <p class="txt-grand">
+                        27/01/<?php echo date('Y') ?>,<br />
+                        de 10h à 17h
+                    </p>
+                    <p class="en-savoir-plus">EN SAVOIR PLUS</p>
+                </section>
+            </a>
+
+
+
+ARHIVE CARD Accueil
+
+<a href="article.php?id=<?php echo $article["id"]; ?>" class='grid grid-cols-5 w-full gap-10 py-10 h-100' id="<?php echo $article["id"]; ?>">
+                            <p class="date">Publié le <time datetime="<?php echo $date_creation->format('d/m/Y H:i:s'); ?>">
+                                    <?php echo $date_creation->format('d/m/Y à H:i:s'); ?>
+                                </time>
+                            </p>
+                            <section class="flex flex-col col-span-2 place-content-between">
+                                <div class='textes flex flex-col gap-5'>
+                                    <h2 class='text-3xl'>
+                                        <?php echo $article["titre"]; ?>
+                                    </h2>
+                                    <p class='description text-base text-gray-500'>
+                                        <?php echo $article["chapo"]; ?>
+                                    </p>
+                                </div>
+                                <div class="flex w-full place-content-end">
+                                    <button id="button" class="px-5 py-3 border rounded-full">Lire</button>
+                                </div>
+                            </section>
+
+                            <div class="col-span-2">
+                            <img class="w-full h-full object-cover" src="<?php echo $article['image']; ?>" alt="">
+                            </div>
+                        </a>
+
+
+
+
+
+
+<!-- Le main de la page sur les médias -->
+<main class="conteneur-principal conteneur-1280">
+    <section class="flex flex-wrap place-content-between py-10">
+        <h1 class="text-5xl font-semibold">Revue média</h1>
+        <div class="w-1/2">
+            <p class="text-lg">Les actualités et les évènements important du BUT et de l'IUT CY Paris Université dans les médias</p>
+        </div>
+    </section>
+    <hr class="border-t-1 border-gray-200 left-1/2 -translate-x-1/2 absolute w-full"/>
+    <ul class="grid grid-cols-3 gap-5 pt-20">
+        <li class="w-full rounded-xl">
+            <iframe class="w-full rounded-lg" height="388" src="https://www.youtube.com/embed/oiEbQF7qfBU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div class="flex flex-col justify-center py-5 gap-2">
+                <p class="uppercase text-center font-semibold text-gray-400">video</p>
+                <h2 class="text-2xl text-center font-semibold">La nouvelle réforme</h2>
+            </div>
+        </li>
+        <li class="w-full">
+            <iframe class="w-full rounded-lg" height="388" src="https://www.youtube.com/embed/SyjF4h2Zb7Q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div class="flex flex-col justify-center py-5 gap-2">
+                <p class="uppercase text-center font-semibold text-gray-400">video</p>
+                <h2 class="text-2xl text-center font-semibold">Pourquoi étudier à l'IUT CYU ?</h2>
+            </div>
+        </li>
+        <li class="w-full">
+            <iframe class="w-full rounded-lg" height="388" src="https://www.youtube.com/embed/t72pdxpNjyc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div class="flex flex-col justify-center py-5 gap-2">
+                <p class="uppercase text-center font-semibold text-gray-400">video</p>
+                <h2 class="text-2xl text-center font-semibold">Job interview en anglais au département MMI</h2>
+            </div>
+        </li>
+        <li class="w-full rounded-xl">
+            <iframe class="w-full rounded-lg" height="388" src="https://www.youtube.com/embed/xD4wshE0hEg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div class="flex flex-col justify-center py-5 gap-2">
+                <p class="uppercase text-center font-semibold text-gray-400">video</p>
+                <h2 class="text-2xl text-center font-semibold">L'importance de l'IUT dans les études supérieures</h2>
+            </div>
+        </li>
+    </ul>
+</main>
+
+
+
+
+
+
+
+
+
+
+Lignes 200 archive de la page article 9/juin/2025
+
+<?php
+$couleur_bulle_classe = "violet";
+$page_active = "index";
+
+require_once('./ressources/includes/connexion-bdd.php');
+
+$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+
+if ($id <= 0) {
+    die("ID d'article invalide.");
+}
+
+$requete = $mysqli_link->prepare("
+    SELECT *
+    FROM article
+    JOIN auteur ON article.auteur_id = auteur.id
+    WHERE article.id = ?
+");
+
+$requete->bind_param("i", $id);
+$requete->execute();
+$resultat = $requete->get_result();
+$entite = $resultat->fetch_assoc();
+
+?>
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <base href="/<?php echo $_ENV['CHEMIN_BASE']; ?>">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article - SAÉ 203</title>
+
+    <link rel="stylesheet" href="./ressources/css/ne-pas-modifier/reset.css">
+    <link rel="stylesheet" href="./ressources/css/ne-pas-modifier/fonts.css">
+    <link rel="stylesheet" href="./ressources/css/ne-pas-modifier/global.css">
+    <link rel="stylesheet" href="./ressources/css/ne-pas-modifier/accueil.css">
+
+    <link rel="stylesheet" href="./ressources/css/header-eleve.css">
+    <link rel="stylesheet" href="./ressources/css/accueil.css">
+    <link rel="stylesheet" href="./ressources/css/article.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+
+</head>
+
+<body>
+    <?php require_once('./ressources/includes/top-navigation.php'); ?>
+
+    <main class="conteneur-principal conteneur-1280">
+        <header class="flex flex-col gap-20 w-full h-screen justify-center">
+            <?php if ($entite): ?>
+                <h1 class="text-8xl/24 uppercase text-center"><?php echo htmlspecialchars($entite["titre"]); ?></h1>
+            <?php else: ?>
+                <h1 class="titre">Article non trouvé</h1>
+            <?php endif; ?>
+            <ul class="grid grid-cols-3 w-full gap-10">
+                <!-- la zone identité de l'auteur -->
+                <li class="">
+                    <p class="uppercase text-gray-400 font-semibold text-xl text-center">nom</p>
+                    <?php if ($entite): ?>
+                    <p class="uppercase font-semibold text-xl text-center"><?php echo htmlspecialchars($entite["nom"]); ?></p>
+                    <?php else: ?>
+                        <p class="contenu">Contenu non trouvé</p>
+                    <?php endif; ?>
+                </li>
+                <li class="">
+                    <p class="uppercase text-gray-400 font-semibold text-xl text-center">prénom</p>
+                    <?php if ($entite): ?>
+                    <p class="uppercase font-semibold text-xl text-center"><?php echo htmlspecialchars($entite["prenom"]); ?></p>
+                    <?php else: ?>
+                        <p class="contenu">Contenu non trouvé</p>
+                    <?php endif; ?>
+                </li>
+                <li class="">
+                    <p class="uppercase text-gray-400 font-semibold text-xl text-center">date</p>
+                    <?php if ($entite): ?>
+                    <p class="uppercase font-semibold text-xl text-center"><?php echo htmlspecialchars($entite["date_creation"]); ?></p>
+                    <?php else: ?>
+                        <p class="contenu">Contenu non trouvé</p>
+                    <?php endif; ?>
+                </li>
+            </ul>
+        </header>
+
+        <section class="flex flex-col gap-15">
+            <?php if ($entite): ?>
+                <h2 class="text-4xl"><?php echo htmlspecialchars($entite["chapo"]); ?></h2>
+            <?php else: ?>
+                <h2 class="chapo">Chapo non trouvé</h2>
+            <?php endif; ?>
+
+            <article class="px-30 text-3xl ">
+                <?php if ($entite): ?>
+                    <p class="contenu"><?php echo nl2br (htmlspecialchars($entite["contenu"])); ?></p>
+                <?php else: ?>
+                    <p class="contenu">Contenu non trouvé</p>
+                <?php endif; ?>
+            </article>
+            <?php if ($entite): ?>
+            <img src="<?php echo htmlspecialchars($entite["image"]); ?>" alt="">
+        <?php else: ?>
+            <p class="contenu">Image non trouvé</p>
+        <?php endif; ?>""
+        </section>
+        
+    </main>
+    <?php require_once('./ressources/includes/footer.php'); ?>
+</body>
+
+</html>
+
+
+Lignes 317 archive des ancres a propos 9/juin/2025
+
+
+<ul class="liste-ancres">
+            <li><a href="./a-propos.php#presentation">Présentation</a></li>
+            <li><a href="./a-propos.php#sae">SAÉ</a></li>
+            <li class="dernier"><a href="./a-propos.php#exemple-sae">Exemples de SAÉ</a></li>
+        </ul>
+
+
+
+
+
+
+
+        <section class="liste-projets">
+            <?php for ($i = 0; $i < 6; $i++) {
+                // On profite de le fonction "include" pour déporter notre code dans un autre fichier
+                // Et le structurer
+                include('./ressources/includes/exemple-sae.php');
+            } ?>
+
+        </section>
