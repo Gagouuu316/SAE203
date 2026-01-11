@@ -1,0 +1,8 @@
+.article {
+    transition: 1s;
+  }
+  
+  .article:hover {
+    color:blanchedalmond;
+    margin-left: 2rem;;
+  }
